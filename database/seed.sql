@@ -1,0 +1,22 @@
+-- Insert sample parking data for Ho Chi Minh City
+INSERT INTO parkings (name, address, latitude, longitude, total_slots, available_slots, price) VALUES
+('Bitexco Parking', '2 Hai Trieu, Ben Nghe Ward, District 1, HCMC', 10.7726, 106.7008, 200, 45, 25.00),
+('Saigon Centre Parking', '65 Le Loi, Ben Nghe Ward, District 1, HCMC', 10.7732, 106.7015, 150, 32, 20.00),
+('Takashimaya Parking', '126 Le Loi, Ben Nghe Ward, District 1, HCMC', 10.7745, 106.7022, 180, 28, 22.00),
+('Vincom Dong Khoi', '71 Dong Khoi, Ben Nghe Ward, District 1, HCMC', 10.7718, 106.7035, 120, 15, 18.00),
+('Landmark 81 Parking', '720A Dien Bien Phu, Ward 22, Binh Thanh District, HCMC', 10.7885, 106.7150, 500, 80, 30.00),
+('Estella Place Parking', '88 Song Hanh, An Loi Ward, District 2, HCMC', 10.7950, 106.7250, 100, 42, 15.00),
+('Vincom Center Ba Trieu', '45-47 Ba Trieu, Hamlet 1, An Phu Ward, District 2, HCMC', 10.7920, 106.7200, 200, 65, 20.00),
+('Thu Duc City Parking', '1 Le Van Viet, Hiệp Phú Ward, Thủ Đức City, HCMC', 10.8500, 106.7500, 300, 120, 12.00),
+('Tanimex Parking', '233 Nguyen Van Troi, Ward 14, Phu Nhuan District, HCMC', 10.8050, 106.6800, 80, 25, 15.00),
+('Grand World Parking', '60A Truong Son, Ward 2, Tan Binh District, HCMC', 10.8100, 106.6600, 400, 150, 10.00),
+('SC Vivo City Parking', '1058 Nguyen Van Linh, Tan Thuan Dong Ward, District 7, HCMC', 10.7400, 106.6900, 250, 90, 18.00),
+('Crescent Mall Parking', '101 Ton Dat Tien, Tan Phu Ward, District 7, HCMC', 10.7350, 106.7000, 180, 55, 20.00),
+('Nowzone Parking', '235 Nguyen Van Cu, Ward 4, District 5, HCMC', 10.7600, 106.6800, 120, 38, 15.00),
+('Parkson Paragon Parking', '3-3A Nguyen Trai, Ben Nghe Ward, District 1, HCMC', 10.7650, 106.6900, 150, 42, 22.00),
+('Zen Plaza Parking', '33 Nguyen Trai, Ben Thanh Ward, District 1, HCMC', 10.7680, 106.6950, 100, 28, 18.00),
+('Diamond Plaza Parking', '34 Le Duan, Ben Nghe Ward, District 1, HCMC', 10.7780, 106.6980, 80, 15, 25.00),
+('Tax Trading Center Parking', '135 Nguyen Hue, Ben Thanh Ward, District 1, HCMC', 10.7750, 106.7020, 60, 12, 20.00),
+('Ben Thanh Market Parking', 'Le Loi Street, Ben Thanh Ward, District 1, HCMC', 10.7720, 106.6980, 50, 8, 15.00),
+('Opera House Parking', '7 Lam Son, Ben Thanh Ward, District 1, HCMC', 10.7710, 106.7000, 40, 10, 22.00),
+('Reunification Palace Parking', '135 Nam Ky Khoi Nghia, Ben Thanh Ward, District 1, HCMC', 10.7800, 106.6950, 100, 35, 18.00);
