@@ -22,7 +22,8 @@ export default function Map({ userLocation, parkings }: MapProps) {
     <MapContainer
       center={[userLocation.lat, userLocation.lng]}
       zoom={14}
-      style={{ height: '400px', width: '100%' }}
+      style={{ height: '250px', width: '100%' }}
+      className="md:h-[400px]"
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -35,7 +36,7 @@ export default function Map({ userLocation, parkings }: MapProps) {
       </Marker>
 
       {/* Parking markers */}
-      {parkings.map((parking) => (
+      {Array.isArray(parkings) && parkings.map((parking) => (
         <Marker
           key={parking.id}
           position={[parking.latitude, parking.longitude]}

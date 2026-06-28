@@ -30,3 +30,47 @@ export async function GET(
     return NextResponse.json({ error: 'Failed to fetch parking' }, { status: 500 });
   }
 }
+
+export async function PUT(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const body = await request.json();
+    const { name, address, latitude, longitude, totalSlots, availableSlots, price } = body;
+
+    const parking = await prisma.parking.update({
+      where: { id: params.id },
+      data: {
+        name,
+        address,
+        latitude: parseFloat(latitude),
+        longitude: parseFloat(longitude),
+        totalSlots: parseInt(totalSlots),
+        availableSlots: parseInt(availableSlots),
+        price: parseFloat(price),
+      },
+    });
+
+    return NextResponse.json(parking);
+  } catch (error) {
+    console.error('Error updating parking:', error);
+    return NextResponse.json({ error: 'Failed to update parking' }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    await prisma.parking.delete({
+      where: { id: params.id },
+    });
+
+    return NextResponse.json({ message: 'Parking deleted successfully' });
+  } catch (error) {
+    console.error('Error deleting parking:', error);
+    return NextResponse.json({ error: 'Failed to delete parking' }, { status: 500 });
+  }
+}

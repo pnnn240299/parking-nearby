@@ -41,19 +41,34 @@ export default function Home() {
         `/api/parkings/nearby?lat=${userLocation.lat}&lng=${userLocation.lng}&radius=${radius}`
       );
       const data = await response.json();
-      setParkings(data);
+      
+      if (Array.isArray(data)) {
+        setParkings(data);
+      } else {
+        console.error('Expected array but got:', data);
+        setParkings([]);
+      }
     } catch (error) {
       console.error('Error fetching parkings:', error);
+      setParkings([]);
     }
   };
 
   return (
     <main className="min-h-screen p-4">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold mb-6 text-center">🚗 Parking Nearby</h1>
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-3xl font-bold">Parking Nearby</h1>
+          <a
+            href="/admin"
+            className="px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-900"
+          >
+            Admin
+          </a>
+        </div>
 
         <div className="mb-6 p-4 bg-white rounded-lg shadow">
-          <h2 className="text-xl font-semibold mb-4">📍 Current Location</h2>
+          <h2 className="text-xl font-semibold mb-4">Current Location</h2>
           {userLocation ? (
             <p className="text-gray-600">
               Lat: {userLocation.lat.toFixed(4)}, Lng: {userLocation.lng.toFixed(4)}
